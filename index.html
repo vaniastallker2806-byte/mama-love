@@ -1,0 +1,169 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для любимой мамы ❤️</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
+    background: linear-gradient(135deg, #4b123e, #a83270, #e58aa9);
+}
+
+.card {
+    width: 90%;
+    max-width: 520px;
+    padding: 35px 22px;
+    border: 1px solid #ffffff66;
+    border-radius: 28px;
+    background: #ffffff20;
+    box-shadow: 0 0 45px #ffb6d566;
+    backdrop-filter: blur(10px);
+    animation: appear 1s ease;
+}
+
+h1 {
+    font-size: 30px;
+    text-shadow: 0 0 15px #ffd1e6;
+}
+
+p {
+    font-size: 21px;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    margin-top: 18px;
+    font-size: 18px;
+    color: #8b2456;
+    background: #ffe1ed;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ffc1dc;
+}
+
+button:active { transform: scale(.95); }
+
+input {
+    width: 85%;
+    padding: 14px;
+    border: none;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 19px;
+    margin-top: 15px;
+}
+
+.heart {
+    font-size: 100px;
+    cursor: pointer;
+    display: inline-block;
+    animation: pulse 1.2s infinite;
+    filter: drop-shadow(0 0 20px #ffb6d6);
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+.hidden { display: none; }
+
+@keyframes pulse {
+    50% { transform: scale(1.18); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(500deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <section id="screen1">
+        <h1>Мама, у меня кое-что для тебя есть...</h1>
+        <p>Нажми на сердечко ❤️</p>
+        <div class="heart" onclick="showScreen(2)">❤️</div>
+    </section>
+
+    <section id="screen2" class="hidden">
+        <h1>🌷 Для любимой мамы 🌷</h1>
+        <p>Самому дорогому человеку на свете!</p>
+        <button onclick="showScreen(3)">Продолжить ❤️</button>
+    </section>
+
+    <section id="screen3" class="hidden">
+        <h1>🔐 Маленький секрет</h1>
+        <p>Введи особенную дату:</p>
+        <input id="password" type="password" placeholder="Код доступа">
+        <br>
+        <button onclick="checkPassword()">Открыть ❤️</button>
+        <p id="error"></p>
+    </section>
+
+    <section id="screen4" class="hidden">
+        <h1>МАМОЧКА, Я ТЕБЯ ЛЮБЛЮ ❤️</h1>
+        <p>Спасибо за твою заботу, тепло и любовь!</p>
+        <button onclick="showScreen(5)">Ещё кое-что...</button>
+    </section>
+
+    <section id="screen5" class="hidden">
+        <h1>🌹 ТЫ ЛУЧШАЯ МАМА НА СВЕТЕ 🌹</h1>
+        <p>Я очень счастлив, что именно ты моя мама.</p>
+        <p>Люблю тебя бесконечно! ❤️</p>
+        <div class="heart">💗</div>
+    </section>
+</div>
+
+<script>
+function showScreen(number) {
+    document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+    document.getElementById("screen" + number).classList.remove("hidden");
+}
+
+function checkPassword() {
+    const password = document.getElementById("password").value.trim();
+    if (password === "09081991") {
+        showScreen(4);
+    } else {
+        document.getElementById("error").textContent = "Попробуй ещё раз ❤️";
+    }
+}
+
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = Math.random() > 0.5 ? "🌸" : "💗";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+    petal.style.fontSize = (14 + Math.random() * 18) + "px";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 10000);
+}
+
+setInterval(createPetal, 500);
+</script>
+
+</body>
+</html>
